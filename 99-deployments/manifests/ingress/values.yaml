@@ -442,6 +442,19 @@ pleasePaymentApiDev:
     vhost: api-dev.please-payment.local
     host: api-dev.please-payment.com
 
+
+pleasePaymentApiProd:
+  service:
+    name: please-payment-api-prod
+    port: 443
+  endpoints:
+    ip: 192.168.1.13
+  ingress:
+    name: please-payment-api-prod
+    vhost: api-prod.please-payment.local
+    host: api-prod.please-payment.com
+
+
 minIoApi:
   service:
     name: minio-api

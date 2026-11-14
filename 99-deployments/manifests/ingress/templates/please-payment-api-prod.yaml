@@ -1,0 +1,60 @@
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Values.pleasePaymentApiProd.service.name }}
+spec:
+  ports:
+    - port: {{ .Values.pleasePaymentApiProd.service.port }}
+      targetPort: {{ .Values.pleasePaymentApiProd.service.port }}
+      protocol: TCP
+---
+apiVersion: v1
+kind: Endpoints
+metadata:
+  name: {{ .Values.pleasePaymentApiProd.service.name }}
+subsets:
+  - addresses:
+      - ip: {{ .Values.pleasePaymentApiProd.endpoints.ip }}
+    ports:
+      - port: {{ .Values.pleasePaymentApiProd.service.port }}
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ .Values.pleasePaymentApiProd.ingress.name }}
+  annotations:
+    nginx.ingress.kubernetes.io/backend-protocol: "HTTPS"
+    nginx.ingress.kubernetes.io/upstream-vhost: "{{ .Values.pleasePaymentApiProd.ingress.vhost }}"
+    nginx.ingress.kubernetes.io/proxy-ssl-server-name: "on"
+    nginx.ingress.kubernetes.io/proxy-ssl-name: "{{ .Values.pleasePaymentApiProd.ingress.vhost }}"
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts:
+      - {{ .Values.pleasePaymentApiProd.ingress.host }}
+      secretName: {{ .Values.pleasePaymentApiProd.ingress.name }}
+  rules:
+    - host: {{ .Values.pleasePaymentApiProd.ingress.host }}
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ .Values.pleasePaymentApiProd.service.name }}
+                port:
+                  number: {{ .Values.pleasePaymentApiProd.service.port }}
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: {{ .Values.pleasePaymentApiProd.ingress.name }}
+spec:
+  secretName: {{ .Values.pleasePaymentApiProd.ingress.name }}
+  dnsNames:
+    - {{ .Values.pleasePaymentApiProd.ingress.host }}
+  issuerRef:
+    name: lets-encrypt-dns
+    kind: ClusterIssuer
+    group: cert-manager.io
