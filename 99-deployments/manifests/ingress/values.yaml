@@ -452,7 +452,7 @@ pleasePaymentApiProd:
   ingress:
     name: please-payment-api-prod
     vhost: api-prod.please-payment.local
-    host: api-prod.please-payment.com
+    host: api.please-payment.com
 
 
 minIoApi:
