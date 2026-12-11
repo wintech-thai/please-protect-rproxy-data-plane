@@ -30,6 +30,6 @@ cloudflareDns5:
 
 cloudflareDns6:
   zone: "please-access.com"
-  domains: "admin-dev.please-access.com, tenant-dev.please-access.com, api-dev.please-access.com"
+  domains: "admin-dev.please-access.com, tenant-dev.please-access.com, api-dev.please-access.com, web-dev.please-access.com, please-access.com"
   proxied: "true"
   ip6Provider: "none"

@@ -512,3 +512,26 @@ pleaseAccessApiDev:
     name: please-access-api-dev
     vhost: api-dev.please-access.local
     host: api-dev.please-access.com
+
+
+pleaseAccessWebDev:
+  service:
+    name: please-access-web-dev
+    port: 443
+  endpoints:
+    ip: 192.168.1.13
+  ingress:
+    name: please-access-web-dev
+    vhost: web-dev.please-access.local
+    host: web-dev.please-access.com
+
+pleaseAccessWebProd:
+  service:
+    name: please-access-web-prod
+    port: 443
+  endpoints:
+    ip: 192.168.1.13
+  ingress:
+    name: please-access-web-prod
+    vhost: web-prod.please-access.local
+    host: please-access.com

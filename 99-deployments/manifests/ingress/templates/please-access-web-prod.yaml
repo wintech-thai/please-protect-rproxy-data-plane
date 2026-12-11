@@ -1,0 +1,60 @@
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Values.pleaseAccessWebProd.service.name }}
+spec:
+  ports:
+    - port: {{ .Values.pleaseAccessWebProd.service.port }}
+      targetPort: {{ .Values.pleaseAccessWebProd.service.port }}
+      protocol: TCP
+---
+apiVersion: v1
+kind: Endpoints
+metadata:
+  name: {{ .Values.pleaseAccessWebProd.service.name }}
+subsets:
+  - addresses:
+      - ip: {{ .Values.pleaseAccessWebProd.endpoints.ip }}
+    ports:
+      - port: {{ .Values.pleaseAccessWebProd.service.port }}
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ .Values.pleaseAccessWebProd.ingress.name }}
+  annotations:
+    nginx.ingress.kubernetes.io/backend-protocol: "HTTPS"
+    nginx.ingress.kubernetes.io/upstream-vhost: "{{ .Values.pleaseAccessWebProd.ingress.vhost }}"
+    nginx.ingress.kubernetes.io/proxy-ssl-server-name: "on"
+    nginx.ingress.kubernetes.io/proxy-ssl-name: "{{ .Values.pleaseAccessWebProd.ingress.vhost }}"
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts:
+      - {{ .Values.pleaseAccessWebProd.ingress.host }}
+      secretName: {{ .Values.pleaseAccessWebProd.ingress.name }}
+  rules:
+    - host: {{ .Values.pleaseAccessWebProd.ingress.host }}
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ .Values.pleaseAccessWebProd.service.name }}
+                port:
+                  number: {{ .Values.pleaseAccessWebProd.service.port }}
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: {{ .Values.pleaseAccessWebProd.ingress.name }}
+spec:
+  secretName: {{ .Values.pleaseAccessWebProd.ingress.name }}
+  dnsNames:
+    - {{ .Values.pleaseAccessWebProd.ingress.host }}
+  issuerRef:
+    name: lets-encrypt-dns
+    kind: ClusterIssuer
+    group: cert-manager.io
