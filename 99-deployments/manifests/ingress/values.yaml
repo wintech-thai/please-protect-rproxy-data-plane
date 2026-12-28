@@ -535,3 +535,25 @@ pleaseAccessWebProd:
     name: please-access-web-prod
     vhost: web-prod.please-access.local
     host: please-access.com
+
+xGaragesWebDev:
+  service:
+    name: xgarages-web-dev
+    port: 443
+  endpoints:
+    ip: 192.168.1.13
+  ingress:
+    name: xgarages-web-dev
+    vhost: web-dev.x-garages.local
+    host: web-dev.x-garages.com
+
+xGaragesWebProd:
+  service:
+    name: xgarages-web-prod
+    port: 443
+  endpoints:
+    ip: 192.168.1.13
+  ingress:
+    name: xgarages-web-prod
+    vhost: web-prod.x-garages.local
+    host: x-garages.com

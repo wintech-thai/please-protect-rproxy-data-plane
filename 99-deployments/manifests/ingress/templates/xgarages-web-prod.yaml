@@ -1,0 +1,60 @@
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Values.xGaragesWebProd.service.name }}
+spec:
+  ports:
+    - port: {{ .Values.xGaragesWebProd.service.port }}
+      targetPort: {{ .Values.xGaragesWebProd.service.port }}
+      protocol: TCP
+---
+apiVersion: v1
+kind: Endpoints
+metadata:
+  name: {{ .Values.xGaragesWebProd.service.name }}
+subsets:
+  - addresses:
+      - ip: {{ .Values.xGaragesWebProd.endpoints.ip }}
+    ports:
+      - port: {{ .Values.xGaragesWebProd.service.port }}
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ .Values.xGaragesWebProd.ingress.name }}
+  annotations:
+    nginx.ingress.kubernetes.io/backend-protocol: "HTTPS"
+    nginx.ingress.kubernetes.io/upstream-vhost: "{{ .Values.xGaragesWebProd.ingress.vhost }}"
+    nginx.ingress.kubernetes.io/proxy-ssl-server-name: "on"
+    nginx.ingress.kubernetes.io/proxy-ssl-name: "{{ .Values.xGaragesWebProd.ingress.vhost }}"
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts:
+      - {{ .Values.xGaragesWebProd.ingress.host }}
+      secretName: {{ .Values.xGaragesWebProd.ingress.name }}
+  rules:
+    - host: {{ .Values.xGaragesWebProd.ingress.host }}
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ .Values.xGaragesWebProd.service.name }}
+                port:
+                  number: {{ .Values.xGaragesWebProd.service.port }}
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: {{ .Values.xGaragesWebProd.ingress.name }}
+spec:
+  secretName: {{ .Values.xGaragesWebProd.ingress.name }}
+  dnsNames:
+    - {{ .Values.xGaragesWebProd.ingress.host }}
+  issuerRef:
+    name: lets-encrypt-dns
+    kind: ClusterIssuer
+    group: cert-manager.io
