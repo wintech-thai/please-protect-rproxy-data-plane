@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cloudflare-ddns7
+data:
+  DOMAINS: "{{ .Values.cloudflareDns7.domains }}"
+  PROXIED: "{{ .Values.cloudflareDns7.proxied }}"
+  IP6_PROVIDER: "{{ .Values.cloudflareDns7.ip6Provider }}"
+  ZONE: "{{ .Values.cloudflareDns7.zone }}"

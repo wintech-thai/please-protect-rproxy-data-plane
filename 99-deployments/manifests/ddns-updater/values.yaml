@@ -33,3 +33,9 @@ cloudflareDns6:
   domains: "admin-dev.please-access.com, tenant-dev.please-access.com, api-dev.please-access.com, web-dev.please-access.com, please-access.com"
   proxied: "true"
   ip6Provider: "none"
+
+cloudflareDns7:
+  zone: "x-garages.com"
+  domains: "web-dev.x-garages.com, x-garages.com"
+  proxied: "true"
+  ip6Provider: "none"
