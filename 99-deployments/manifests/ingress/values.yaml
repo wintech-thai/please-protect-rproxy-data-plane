@@ -557,3 +557,60 @@ xGaragesWebProd:
     name: xgarages-web-prod
     vhost: web-prod.x-garages.local
     host: x-garages.com
+
+### Please Market ###
+pleaseMarketAdminDev:
+  service:
+    name: please-market-admin-dev
+    port: 443
+  endpoints:
+    ip: 192.168.1.13
+  ingress:
+    name: please-market-admin-dev
+    vhost: admin-dev.please-market.local
+    host: admin-dev.please-market.com
+
+pleaseMarketTenantDev:
+  service:
+    name: please-market-tenant-dev
+    port: 443
+  endpoints:
+    ip: 192.168.1.13
+  ingress:
+    name: please-market-tenant-dev
+    vhost: tenant-dev.please-market.local
+    host: tenant-dev.please-market.com
+
+pleaseMarketApiDev:
+  service:
+    name: please-market-api-dev
+    port: 443
+  endpoints:
+    ip: 192.168.1.13
+  ingress:
+    name: please-market-api-dev
+    vhost: api-dev.please-market.local
+    host: api-dev.please-market.com
+
+
+pleaseMarketWebDev:
+  service:
+    name: please-market-web-dev
+    port: 443
+  endpoints:
+    ip: 192.168.1.13
+  ingress:
+    name: please-market-web-dev
+    vhost: web-dev.please-market.local
+    host: web-dev.please-market.com
+
+pleaseMarketWebProd:
+  service:
+    name: please-market-web-prod
+    port: 443
+  endpoints:
+    ip: 192.168.1.13
+  ingress:
+    name: please-market-web-prod
+    vhost: web-prod.please-market.local
+    host: please-market.com

@@ -39,3 +39,9 @@ cloudflareDns7:
   domains: "web-dev.x-garages.com, x-garages.com"
   proxied: "true"
   ip6Provider: "none"
+
+cloudflareDns8:
+  zone: "please-market.com"
+  domains: "admin-dev.please-market.com, tenant-dev.please-market.com, api-dev.please-market.com, web-dev.please-market.com, please-market.com"
+  proxied: "true"
+  ip6Provider: "none"

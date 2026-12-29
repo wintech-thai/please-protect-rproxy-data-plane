@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cloudflare-ddns8
+data:
+  DOMAINS: "{{ .Values.cloudflareDns8.domains }}"
+  PROXIED: "{{ .Values.cloudflareDns8.proxied }}"
+  IP6_PROVIDER: "{{ .Values.cloudflareDns8.ip6Provider }}"
+  ZONE: "{{ .Values.cloudflareDns8.zone }}"

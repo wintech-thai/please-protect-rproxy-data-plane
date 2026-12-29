@@ -1,0 +1,60 @@
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Values.pleaseMarketWebProd.service.name }}
+spec:
+  ports:
+    - port: {{ .Values.pleaseMarketWebProd.service.port }}
+      targetPort: {{ .Values.pleaseMarketWebProd.service.port }}
+      protocol: TCP
+---
+apiVersion: v1
+kind: Endpoints
+metadata:
+  name: {{ .Values.pleaseMarketWebProd.service.name }}
+subsets:
+  - addresses:
+      - ip: {{ .Values.pleaseMarketWebProd.endpoints.ip }}
+    ports:
+      - port: {{ .Values.pleaseMarketWebProd.service.port }}
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ .Values.pleaseMarketWebProd.ingress.name }}
+  annotations:
+    nginx.ingress.kubernetes.io/backend-protocol: "HTTPS"
+    nginx.ingress.kubernetes.io/upstream-vhost: "{{ .Values.pleaseMarketWebProd.ingress.vhost }}"
+    nginx.ingress.kubernetes.io/proxy-ssl-server-name: "on"
+    nginx.ingress.kubernetes.io/proxy-ssl-name: "{{ .Values.pleaseMarketWebProd.ingress.vhost }}"
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts:
+      - {{ .Values.pleaseMarketWebProd.ingress.host }}
+      secretName: {{ .Values.pleaseMarketWebProd.ingress.name }}
+  rules:
+    - host: {{ .Values.pleaseMarketWebProd.ingress.host }}
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ .Values.pleaseMarketWebProd.service.name }}
+                port:
+                  number: {{ .Values.pleaseMarketWebProd.service.port }}
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: {{ .Values.pleaseMarketWebProd.ingress.name }}
+spec:
+  secretName: {{ .Values.pleaseMarketWebProd.ingress.name }}
+  dnsNames:
+    - {{ .Values.pleaseMarketWebProd.ingress.host }}
+  issuerRef:
+    name: lets-encrypt-dns
+    kind: ClusterIssuer
+    group: cert-manager.io
